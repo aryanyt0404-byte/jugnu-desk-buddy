@@ -2,7 +2,7 @@ Jugnu – Desk Buddy
 
 A cute robot-face desk companion for Android. Jugnu reacts to your touch, runs your focus timer, keeps your tasks, tracks your health, plays focus sounds and holds letters to your future self.
 
-Made by Aryan.
+Made by Aryan but "vibe coded"
 
 Features
 
