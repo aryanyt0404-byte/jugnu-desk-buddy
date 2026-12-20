@@ -44,7 +44,3 @@ Notes
 
 • Reminders and notifications are scheduled for about 2 days ahead. Open the app once in a while to refresh them.
 • Do not share your signing keystore file. Keep it private and backed up. Without it you cannot publish updates that install over the old app.
-
-License
-
-Add a license of your choice (for example MIT) if you want others to reuse the code.
