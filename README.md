@@ -2,18 +2,18 @@ Jugnu – Desk Buddy
 
 A cute robot-face desk companion for Android. Jugnu reacts to your touch, runs your focus timer, keeps your tasks, tracks your health, plays focus sounds and holds letters to your future self.
 
-Made by Aryan but "vibe coded"
+Made by Aryan but vibe coded.
 
 Features
 
-• Buddy face with 20+ reactions (happy, love, star, cool, cry, shy, kiss, angry and more). Its eyes follow your finger, and it reacts to taps, petting, tickling, shaking and scrolling.
+• Buddy face with 20+ reactions, 6 characters (robot, cat, dog, panda, teddy, alien) and accessories (happy, love, star, cool, cry, shy, kiss, angry and more). Its eyes follow your finger, and it reacts to taps, petting, tickling, shaking and scrolling.
 • Focus timer with automatic breaks. Landscape mode shows a big clock. If you press Back while the timer runs, Jugnu gets angry first. Press Back twice to exit.
 • Tasks with High / Medium / Low priority and optional deadlines. Tap to edit, undo after delete.
 • Health: water, sleep, habits (eye rest, stretch, posture), mood, weekly report, reminders.
 • Beats: binaural beats, isochronic tones, rain, ocean and brown noise. Plays forever without a break. Use headphones for binaural.
 • Rant burner: write what annoys you, burn it, it is gone.
 • Time capsule: write a letter to your future self. It opens on the date you pick, with a notification.
-• Progress: XP, level, streak, focus time, 14 achievements.
+• Progress: XP, level, streak, focus time, daily focus goal, daily challenge, 27 achievements.
 • Home: one-screen overview of your day.
 • Languages: Hinglish and English (switch any time in Me).
 • Themes: Day, Night (full black) or Auto, colours, backup and restore, sound effects, vibration.
