@@ -2,12 +2,14 @@ Jugnu – Desk Buddy
 
 A cute robot-face desk companion for Android. Jugnu reacts to your touch, runs your focus timer, keeps your tasks, tracks your health, plays focus sounds and holds letters to your future self.
 
-Made by Aryan but vibe coded.
+Made by Aryan.
+
+Vibe coded. This app was built through "vibe coding": I described what I wanted in plain words and an AI assistant (Claude) wrote the code, which I then tested, tweaked and shaped step by step. I do not have a coding background, so expect rough edges, and feel free to open an issue if you find a bug.
 
 Features
 
 • Buddy face with 20+ reactions, 6 characters (robot, cat, dog, panda, teddy, alien) and accessories (happy, love, star, cool, cry, shy, kiss, angry and more). Its eyes follow your finger, and it reacts to taps, petting, tickling, shaking and scrolling.
-• Focus timer with automatic breaks. Landscape mode shows a big clock. If you press Back while the timer runs, Jugnu gets angry first. Press Back twice to exit.
+• Focus timer with automatic breaks and a calm, distraction-free focus screen (just Jugnu and the time, tap anywhere to return). Jugnu stays awake and cheers you on while you focus. Landscape mode shows a big clock. If you press Back while the timer runs, Jugnu gets angry first. Press Back twice to exit.
 • Tasks with High / Medium / Low priority and optional deadlines. Tap to edit, undo after delete.
 • Health: water, sleep, habits (eye rest, stretch, posture), mood, weekly report, reminders.
 • Beats: binaural beats, isochronic tones, rain, ocean and brown noise. Plays forever without a break. Use headphones for binaural.
@@ -44,3 +46,7 @@ Notes
 
 • Reminders and notifications are scheduled for about 2 days ahead. Open the app once in a while to refresh them.
 • Do not share your signing keystore file. Keep it private and backed up. Without it you cannot publish updates that install over the old app.
+
+About this project
+
+Jugnu is a vibe-coded personal project: designed by me, written with the help of AI, and improved through real-phone testing and feedback.
