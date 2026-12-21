@@ -29,7 +29,7 @@ Install
 
 1. Download the APK on your Android phone.
 2. Open it. If asked, allow "Install from this source".
-3. If Play Protect warns about an unknown app, tap Install anyway. The app is not on the Play Store, so it shows this warning.
+3. If Play Protect warns about an unknown app or asks to scan it, tap More details and then Install anyway (or Scan app once). The app is not on the Play Store and is signed by an individual developer, so Google shows this for every sideloaded app. The app itself has no ads, no trackers and needs only vibration, notifications, alarms and internet (for fonts).
 4. New versions install over the old one and keep your data (same signing key).
 
 Needs Android 7.0 or newer. Works on phones and tablets, portrait and landscape.
