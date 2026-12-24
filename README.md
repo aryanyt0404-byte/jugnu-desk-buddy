@@ -8,7 +8,7 @@ Vibe coded. This app was built through "vibe coding": I described what I wanted 
 
 Features
 
-• Buddy face with 20+ reactions, 6 characters (robot, cat, dog, panda, teddy, alien), each with its own face design and its own XP bar friend (mouse, bone, bamboo, saucer, heart), and accessories (happy, love, star, cool, cry, shy, kiss, angry and more). Its eyes follow your finger, and it reacts to taps, petting, tickling, shaking and scrolling.
+• Buddy face with 20+ reactions, 6 characters (robot, cat, dog, panda, teddy, alien), each with its own face design and its own XP bar friend (gear, mouse, bone, bamboo, saucer, beating heart), and accessories (happy, love, star, cool, cry, shy, kiss, angry and more). Its eyes follow your finger, and it reacts to taps, petting, tickling, shaking and scrolling.
 • Focus timer with automatic breaks and a calm, distraction-free focus screen (just Jugnu and the time, tap anywhere to return). Jugnu stays awake and cheers you on while you focus. Landscape mode shows a big clock. If you press Back while the timer runs, Jugnu gets angry first. Press Back twice to exit.
 • Tasks with High / Medium / Low priority, optional deadline and optional time. Tap to edit, undo after delete.
 • Calculator in its own tab: basic and scientific keys, history, tap the result to copy, keyboard support. Meant for learning and checking your own work, not for cheating.
