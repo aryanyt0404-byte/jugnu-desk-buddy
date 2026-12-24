@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Jugnu keys</title>
+<style>
+:root{--bg:#f4f5f7;--fg:#1b1d22;--mut:#5d6370;--card:#fff;--line:#d9dce2;--btn:#1b1d22;--btnfg:#fff;--warn:#8a4b00}
+@media(prefers-color-scheme:dark){:root{--bg:#101217;--fg:#eceef2;--mut:#98a0ae;--card:#181b22;--line:#2b303a;--btn:#eceef2;--btnfg:#101217;--warn:#f0b36a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:24px 16px}
+main{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font-size:22px;margin:0}p{margin:0;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+label{font-weight:700}textarea{width:100%;min-height:74px;font:13px/1.4 ui-monospace,Menlo,monospace;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px;resize:none;word-break:break-all}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px 16px;background:var(--btn);color:var(--btnfg);cursor:pointer}
+button.alt{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.warn{color:var(--warn);font-weight:600}
+</style></head><body><main>
+<h1>Jugnu keys banao</h1>
+<p>Ye page tere phone ya computer ke andar hi keys banata hai. Kuch bhi kahin upload nahi hota.</p>
+<button id="go" type="button">Nayi keys banao</button>
+<div class="card" id="out" hidden>
+ <label for="pub">1. Public key</label>
+ <p>Ye jugnu-config.js me aur Cloudflare me VAPID_PUBLIC ki value me jaayegi. Ise dikhana safe hai.</p>
+ <textarea id="pub" readonly spellcheck="false"></textarea><button class="alt" type="button" data-for="pub">Copy karo</button>
+ <label for="priv" style="margin-top:10px">2. Private key</label>
+ <p class="warn">Ye sirf Cloudflare me VAPID_PRIVATE secret ki value me daalni hai. Kisi ko mat bhejo, chat me ya GitHub par mat daalo.</p>
+ <textarea id="priv" readonly spellcheck="false"></textarea><button class="alt" type="button" data-for="priv">Copy karo</button>
+ <p>Dono ko abhi kahin safe jagah (jaise Notes) me rakh lo. Page band karne ke baad ye wapas nahi dikhengi. Nayi bana lo to purani wali band ho jaayegi.</p>
+</div>
+<p id="err" class="warn" hidden></p>
+</main>
+<script>
+function b64u(a){var s='';a=new Uint8Array(a);for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+document.getElementById('go').addEventListener('click',function(){
+  var e=document.getElementById('err');e.hidden=true;
+  if(!(window.crypto&&crypto.subtle)){e.textContent='Is browser me keys nahi ban sakti. Safari ya Chrome me https wala link kholo.';e.hidden=false;return}
+  crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']).then(function(k){
+    return Promise.all([crypto.subtle.exportKey('raw',k.publicKey),crypto.subtle.exportKey('jwk',k.privateKey)]);
+  }).then(function(r){
+    document.getElementById('pub').value=b64u(r[0]);document.getElementById('priv').value=r[1].d;document.getElementById('out').hidden=false;
+  }).catch(function(){e.textContent='Keys nahi ban paayi. Dobara try karo.';e.hidden=false});
+});
+document.addEventListener('click',function(ev){
+  var b=ev.target.closest('button[data-for]');if(!b)return;var t=document.getElementById(b.dataset.for);t.focus();t.select();
+  var ok=false;try{ok=document.execCommand('copy')}catch(x){}
+  if(navigator.clipboard&&!ok){navigator.clipboard.writeText(t.value).then(function(){b.textContent='Copy ho gaya'},function(){})}else b.textContent=ok?'Copy ho gaya':'Text select ho gaya, khud copy karo';
+});
+</script></body></html>
