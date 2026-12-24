@@ -3,6 +3,12 @@
 Tip: for every release, tag = `v2.0`, title = `Jugnu v2.0 – ...`, attach the matching `Jugnu-buddy-v2.0.apk`. Mark the newest one as "Latest".
 
 ---
+## v4.1 – Cleaner logo, calculator delete fix, clearer iPhone guide (versionCode 34)
+- Logo redrawn: bigger gap between the eyes and a clean single-curve smile, so nothing merges, also at small sizes.
+- Calculator: the delete key now removes one character at a time (also right after pressing =). AC still clears everything.
+- New step-by-step iPhone guide (IPHONE_GUIDE.md) with how to get the link, how to install, and how to test without an iPhone.
+
+---
 ## v4.0 – iPhone support, new logo (versionCode 33)
 - **iPhone and iPad:** Jugnu now also works on iPhone, free, as a web app. Open the link in Safari, tap Share > Add to Home Screen, and it opens full screen like a normal app, works offline and keeps your data on the phone. No Apple developer account, no computer and no cable needed.
 - **iPhone reminders:** Apple does not let free web apps ring while closed, so Jugnu can put all its reminders into the Calendar app (Me > Notifications > "Add reminders to Calendar"). Calendar alarms ring even when Jugnu is closed. While Jugnu is open, reminders also ring inside the app.

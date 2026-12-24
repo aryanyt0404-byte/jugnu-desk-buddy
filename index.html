@@ -2169,8 +2169,9 @@ $('#dilSub').addEventListener('click',function(e){var c=e.target.closest('[data-
     vib(6);
     var last=ct[ct.length-1];
     if(k==='ac'){ct=[];done=false;render('');$('#cRes').dataset.last='';return}
+    if(done&&k==='del'){done=false;$('#cRes').dataset.last='';render('');try{ct=(ct[0]||'').match(/sin\(|cos\(|tan\(|ln\(|log\(|√\(|abs\(|mod|\d+\.?\d*|./g)||[]}catch(e){ct=[]}last=ct[ct.length-1]}
     if(done&&k!=='='){var keep=$('#cRes').dataset.last;done=false;if(isOp(k)||k==='%'||k==='!'||k==='^2'||k==='^(−1)'){ct=keep?[keep]:[]}else ct=[]}
-    if(k==='del'){if(!ct.length)return;var t=ct.pop();if(t.length>1&&!isNum(t)&&FN[t]===undefined&&t!=='mod')ct.push(t.slice(0,-1));preview();return}
+    if(k==='del'){if(!ct.length)return;var t=ct.pop();if(t.length>1&&isNum(t))ct.push(t.slice(0,-1));else if(t.length>1&&FN[t]===undefined&&t!=='mod')ct.push(t.slice(0,-1));preview();return}
     if(k==='neg'){if(last&&isNum(last)){var i=ct.length-1;if(ct[i-1]==='−'&&(i-1===0||isOp(ct[i-2])||ct[i-2]==='(')){ct.splice(i-1,1)}else ct.splice(i,0,'−')}else if(!last||isOp(last)||last==='('){ct.push('−')}preview();return}
     if(k==='='){
       var str=ct.join('');if(!str)return;
