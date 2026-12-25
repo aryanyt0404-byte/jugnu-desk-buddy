@@ -721,6 +721,11 @@ html,body{overscroll-behavior:none}
 .hm-card:active,.pc:active{transform:scale(.985)}
 .panel{contain:layout style;scroll-behavior:auto}
 .achs .ach{content-visibility:auto;contain-intrinsic-size:auto 92px}
+/* v4.3: softer opening of folded groups, and every small button answers a press */
+details.more[open]>.inner{animation:riseS .28s cubic-bezier(.22,1,.36,1) backwards}
+.fhist details[open]>*:not(summary){animation:riseS .26s cubic-bezier(.22,1,.36,1) backwards}
+.beat-play:active,.check:active,.x:active,.tfocus:active{transform:scale(.9)}
+.task{will-change:auto}
 .field{transition:border-color var(--t2) var(--ease),box-shadow var(--t2) var(--ease),background-color var(--t2) var(--ease)}
 .field:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 24%,transparent)}
 .chip{min-height:32px}
@@ -2560,7 +2565,8 @@ function ambBuild(O,pr,which,L){
 }
 function ambRender(A,pr,which,L,sr,done){
   var OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext,fin=false;
-  function end(b){if(fin)return;fin=true;done(b)}
+  function end(b){if(fin)return;fin=true;clearTimeout(wd);done(b)}
+  var wd=setTimeout(function(){end(null)},25000);
   try{
     var O=new OAC(2,2*L*sr,sr);ambBuild(O,pr,which,L);
     function cut(buf){
@@ -2590,7 +2596,47 @@ function ambGet(A,mode,cb){
   });
 }
 function ambWarm(){
-  try{if(!BE.on&&!BE.amb[S.beats.mode]&&!BE.pend[S.beats.mode])ambGet(null,S.beats.mode,function(){})}catch(e){}
+  try{
+    var md=S.beats.mode,pr=BP[md]||BP.deep;if(BE.on)return;
+    if(pr.hz===0){
+      var A=beatCtx();if(!A)return;
+      var kinds=pr.nz==='rain'?['w','pink','brown','drops']:pr.nz==='ocean'?['pink','w','brown']:[pr.nz];
+      (function next(){var k=kinds.shift();if(!k||BE.on)return;try{if(k==='drops')dropBuf(A);else nbuffer(k,A)}catch(e){}setTimeout(next,40)})();
+      return;
+    }
+    if(!BE.amb[md]&&!BE.pend[md])ambGet(null,md,function(){});
+  }catch(e){}
+}
+/* v4.3: noise-only modes (brown, rain, ocean) play straight away from a few cheap looping sources,
+   instead of waiting for the offline render, which could take seconds or never finish on a busy phone */
+function noiseLive(A,g,pr,ng,t){
+  function osc(type,f){var o=A.createOscillator();o.type=type;o.frequency.value=f;g.nodes.push(o);return o}
+  function gain(v){var x=A.createGain();x.gain.value=v;return x}
+  function pan(v){var p=A.createStereoPanner();p.pan.value=v;return p}
+  function filt(type,f,q){var x=A.createBiquadFilter();x.type=type;x.frequency.value=f;x.Q.value=q||.707;return x}
+  function lfo(f,depth,target){var o=osc('sine',f),gg=gain(depth);o.connect(gg);gg.connect(target);o.start(t+Math.random()*3);return o}
+  function nsrc(kind){var s=A.createBufferSource(),b=nbuffer(kind,A);s.buffer=b;s.loop=true;s.loopStart=0;s.loopEnd=b.loopEnd;g.nodes.push(s);s.start(t,Math.random()*(b.loopEnd-1));return s}
+  if(pr.nz==='brown'){
+    var h=filt('highpass',32),lo=filt('lowpass',1300,.5);nsrc('brown').connect(h);h.connect(lo);lo.connect(ng);lfo(.05,.07,ng.gain);
+  }else if(pr.nz==='rain'){
+    var s1=nsrc('w'),hp=filt('highpass',1100),lp=filt('lowpass',8200,.5),pk=filt('peaking',3400,.8);pk.gain.value=2.5;
+    var bed=gain(.55);s1.connect(hp);hp.connect(pk);pk.connect(lp);lp.connect(bed);bed.connect(ng);lfo(.06,.09,bed.gain);
+    var s2=nsrc('pink'),lp2=filt('lowpass',1500,.5),b2=gain(.6);s2.connect(lp2);lp2.connect(b2);b2.connect(ng);
+    var s3=nsrc('brown'),lp3=filt('lowpass',160,.5),b3=gain(.55);s3.connect(lp3);lp3.connect(b3);b3.connect(ng);lfo(.031,.15,b3.gain);
+    var ds=A.createBufferSource(),db=dropBuf(A),dg=gain(.4),dh=filt('highpass',900),dl=filt('lowpass',7800,.5);ds.buffer=db;ds.loop=true;ds.loopEnd=db.loopEnd;g.nodes.push(ds);ds.start(t,Math.random()*10);
+    ds.connect(dh);dh.connect(dl);dl.connect(dg);dg.connect(ng);
+  }else if(pr.nz==='ocean'){
+    [[.085,-.35,1],[.057,.35,.8]].forEach(function(w){
+      var s=nsrc('pink'),lp=filt('lowpass',480,.9),vg=gain(.34),pn=pan(w[1]);
+      s.connect(lp);lp.connect(vg);vg.connect(pn);pn.connect(ng);
+      lfo(w[0],380*w[2],lp.frequency);lfo(w[0],.3*w[2],vg.gain);
+    });
+    var sf=nsrc('w'),hf=filt('highpass',2600),lf=filt('lowpass',9000,.5),fg=gain(.05);
+    sf.connect(hf);hf.connect(lf);lf.connect(fg);fg.connect(ng);lfo(.085,.04,fg.gain);
+    var sd=nsrc('brown'),ld=filt('lowpass',120,.5),dg2=gain(.5);sd.connect(ld);ld.connect(dg2);dg2.connect(ng);
+  }else{
+    var h2=filt('highpass',45),l2=filt('lowpass',4200,.5);nsrc(pr.nz==='pink'?'pink':'brown').connect(h2);h2.connect(l2);l2.connect(ng);
+  }
 }
 function beatGraphLite(A){
   var B=S.beats,pr=BP[B.mode]||BP.deep,t=A.currentTime,g={nodes:[],timers:[],live:true,A:A,lite:true,ambOn:false,nzk:pr.nz};
@@ -2613,6 +2659,7 @@ function beatGraphLite(A){
     var pb=gain(.0001);pb.connect(master);g.pad=pb;
   }
   var ng=gain(.0001);ng.connect(master);g.noise=ng;g.nz=pr.nz;
+  if(pr.hz===0){noiseLive(A,g,pr,ng,t);g.ambOn=true}
   return g;
 }
 function ambAttach(g,b){
@@ -2646,13 +2693,15 @@ function beatCtx(){
     if(!bc){
       var AC=window.AudioContext||window.webkitAudioContext;
       try{bc=new AC({latencyHint:'playback'})}catch(e2){bc=new AC()}
-      bc.onstatechange=function(){if(BE.on&&bc.state==='suspended'&&!document.hidden&&!bfaded)try{bc.resume()}catch(e3){}};
+      bc.onstatechange=function(){if(BE.on&&bc.state!=='running'&&bc.state!=='closed'&&!document.hidden&&!bfaded)try{bc.resume()}catch(e3){}};
     }
     if(bc.state==='suspended')bc.resume();
   }catch(e){bc=null}
   return bc;
 }
 var bsusp=0,bfaded=false;
+/* if the phone left the audio context asleep (it needs a tap first, or another app took the speaker), keep asking it to wake up for a few seconds */
+function beatNudge(){var n=0;(function tick(){if(!BE.on||!bc||document.hidden||bfaded)return;if(bc.state!=='running'){try{bc.resume()}catch(e){}if(++n<12)setTimeout(tick,500)}})()}
 /* leaving the app: fade the beats out in a quarter second, then pause the audio context, so Android never cuts them mid-wave (that was the click) */
 function beatFade(){try{flushSave()}catch(e){}
   if(!BE.on||!BE.cur||!bc||bfaded)return;bfaded=true;
@@ -2665,17 +2714,17 @@ function beatUnfade(){
   try{if(bc.state!=='running')bc.resume();var t=bc.currentTime,m=BE.cur.master.gain;m.cancelScheduledValues(t);m.setValueAtTime(.0001,t);beatLevels(BE.cur,.35)}catch(e){}
 }
 window.beatFade=beatFade;window.beatUnfade=beatUnfade;
-document.addEventListener('visibilitychange',function(){if(document.hidden)beatFade();else{if(bc&&BE.on&&bc.state==='suspended')try{bc.resume()}catch(e){}beatUnfade()}});
+document.addEventListener('visibilitychange',function(){if(document.hidden)beatFade();else{if(bc&&BE.on&&bc.state!=='running')try{bc.resume()}catch(e){}beatUnfade();beatNudge()}});
 window.addEventListener('pagehide',beatFade);
 window.addEventListener('beforeunload',function(){try{flushSave()}catch(e){}});
 function beatStart(quiet){
   unlockAudio();var A=beatCtx();if(!A)return;bfaded=false;clearTimeout(bsusp);
   if(BE.cur){beatStopGraph(BE.cur,.8);BE.cur=null}
   var OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
-  var g=OAC?beatGraphLite(A):beatGraph(A);BE.cur=g;BE.on=true;beatLevels(g,false);
+  var g=OAC?beatGraphLite(A):beatGraph(A);BE.cur=g;BE.on=true;beatLevels(g,(BP[S.beats.mode]||BP.deep).hz===0?.3:false);beatNudge();
   var B=S.beats;BE.endAt=B.sleep>0?Date.now()+B.sleep*60000:0;
   if(B.sleep>0){var hard=A.currentTime+B.sleep*60+4;g.hard=hard;g.nodes.forEach(function(n){try{n.stop(hard)}catch(e){}})}
-  if(g.lite){var md=B.mode;setTimeout(function(){ambGet(A,md,function(b){ambAttach(g,b)})},60)}
+  if(g.lite&&!g.ambOn){var md=B.mode;setTimeout(function(){ambGet(A,md,function(b){ambAttach(g,b)})},60)}
   renderBeats();
   if(!quiet){sfx('start');say('Beats chalu: '+BP[B.mode].n+'. '+(BP[B.mode].hz>0&&B.tech==='bin'?'Headphone laga le, tabhi asar hoga.':'Awaaz halki rakhna.'))}
 }
@@ -3111,13 +3160,24 @@ function dueInfo(t){
   if(n===1)return {txt:'Kal tak · '+d+tm,late:false};
   return {txt:n+' din baaki · '+d+tm,late:false};
 }
+/* list changes glide instead of jumping: rows slide to their new place, a new row eases in, a finished tick pops */
+function tkSnap(ul){var m=null;if(!ul.offsetParent||!ul.animate||reduce)return m;m={};[].forEach.call(ul.children,function(li){var id=li.dataset.tid;if(id)m[id]={y:li.getBoundingClientRect().top,d:li.classList.contains('done')}});return m}
+function tkPlay(ul,snap){
+  var ease='cubic-bezier(.22,1,.36,1)';
+  [].forEach.call(ul.children,function(li){
+    var id=li.dataset.tid;if(!id)return;var o=snap[id],y=li.getBoundingClientRect().top;
+    if(!o){li.animate([{opacity:0,transform:'translateY(-8px) scale(.97)'},{opacity:1,transform:'none'}],{duration:280,easing:ease});return}
+    var dy=o.y-y;if(Math.abs(dy)>1)li.animate([{transform:'translateY('+dy+'px)'},{transform:'none'}],{duration:300,easing:ease});
+    if(!o.d&&li.classList.contains('done')){var c=li.querySelector('.check');if(c)c.animate([{transform:'scale(.7)'},{transform:'scale(1.18)',offset:.55},{transform:'scale(1)'}],{duration:340,easing:ease})}
+  });
+}
 function renderTasks(){
-  var ul=$('#taskList');ul.replaceChildren();
+  var ul=$('#taskList'),snap=null;try{snap=tkSnap(ul)}catch(e){}ul.replaceChildren();
   var op=openTasks(),ordered=op.concat(S.tasks.filter(function(t){return t.done}));
   var firstOpen=op[0];
   if(!ordered.length){var li=el('li','empty','Koi kaam nahi. Upar se naya add karo.');ul.appendChild(li)}
   ordered.forEach(function(t){
-    var li=el('li','task'+(t.done?' done':''));
+    var li=el('li','task'+(t.done?' done':''));li.dataset.tid=t.id;
     var cb=el('button','check');cb.type='button';cb.setAttribute('role','checkbox');cb.setAttribute('aria-checked',String(t.done));cb.setAttribute('aria-label',t.text);cb.dataset.act='toggle';cb.dataset.id=t.id;cb.innerHTML=CHECK;
     var col=el('div','tcol');col.appendChild(el('span','txt',t.text));
     var pr=t.pr||'m',di=dueInfo(t),meta=el('span','tmeta'+(di&&di.late?' late':''));
@@ -3134,6 +3194,7 @@ function renderTasks(){
   $('#clearDone').hidden=!done;
   $$('#prChips .chip').forEach(function(c){c.setAttribute('aria-pressed',String(c.dataset.pr===taskPr))});
   $('#taskDue').min=todayStr();
+  if(snap&&Object.keys(snap).length)try{tkPlay(ul,snap)}catch(e){}
 }
 $('#prChips').addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c)return;taskPr=c.dataset.pr;renderTasks()});
 $('#taskList').addEventListener('click',function(e){
