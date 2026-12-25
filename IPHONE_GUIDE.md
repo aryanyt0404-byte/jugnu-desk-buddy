@@ -1,48 +1,17 @@
-# Jugnu on iPhone: complete guide (Hinglish)
+# Jugnu on iPhone: simple guide (Hinglish)
 
-Jugnu iPhone par ek **web app** ki tarah chalta hai. Free hai, App Store nahi chahiye, computer nahi chahiye. Do hisse hain:
+Jugnu iPhone par ek **web app** ki tarah chalta hai. Free hai, App Store nahi chahiye, computer nahi chahiye.
 
-- **Part A:** tu ek baar apna link banata hai (GitHub par). 10 minute.
-- **Part B:** iPhone wale dost us link se app lagate hain. 1 minute.
-
----
-
-## Part A: Link banana (tu karega, sirf ek baar)
-
-Link kuch aisa hoga: `https://TERA-GITHUB-NAAM.github.io/REPO-NAAM/`
-Jaise tera GitHub naam `aryan123` hai aur repo ka naam `jugnu` hai, to link hoga `https://aryan123.github.io/jugnu/`
-
-**Step 1. Files taiyar karo**
-Maine `Jugnu-iPhone-web-v4.1.zip` di hai. Use phone ya computer me **extract** (unzip) karo. Andar 7 files nikalengi:
-`index.html`, `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`
-
-**Step 2. GitHub repo me upload karo**
-1. GitHub.com par apni repo kholo (jisme APK ki releases hain).
-2. Upar **Add file** > **Upload files** dabao.
-3. Saari 7 files ek saath select karke daalo. Folder nahi, sirf files.
-4. Neeche **Commit changes** dabao.
-(Purani `index.html` replace ho jayegi, ye theek hai.)
-
-**Step 3. GitHub Pages on karo**
-1. Repo me upar **Settings** dabao.
-2. Left menu me **Pages** dabao.
-3. **Source** me "Deploy from a branch" chuno.
-4. **Branch** me `main` aur folder `/ (root)` chuno, phir **Save**.
-5. 1-2 minute ruko. Page refresh karo. Upar hara box aayega: "Your site is live at ...". **Wahi tera link hai.**
-
-Zaroori: repo **Public** honi chahiye (free GitHub account me Pages ke liye). Settings > General me sabse neeche check kar sakta hai.
-
-**Step 4. Link khud check karo**
-Link phone ke browser me kholo. Jugnu khulna chahiye. Agar "404" aaye to 2-3 minute ruko aur dobara try karo.
+Link wahi hai jo is project ke GitHub page par upar **Website** me likha hai (ya jo tumhe dost ne bheja hai). Kuch aisa dikhega: `https://NAAM.github.io/REPO/`
 
 ---
 
-## Part B: iPhone par lagana (dost karenge)
+## Install karna (1 minute)
 
 Zaroori: iPhone me **iOS 16.4 ya naya** ho. Check: Settings > General > About > iOS Version.
 
 1. iPhone me **Safari** kholo. (Chrome me ye nahi hota, Safari hi chahiye.)
-2. Tera bheja hua **link** Safari me kholo.
+2. Jugnu ka **link** Safari me kholo.
 3. Neeche beech me **Share** button dabao (dabba jisme se tir upar jaata hai).
 4. Menu ko upar swipe karke **Add to Home Screen** dhundho aur dabao.
 5. Upar-right me **Add** dabao.
@@ -53,33 +22,42 @@ Pehli baar Jugnu me apna naam daalo, buddy chuno, bas.
 **Dost ko ye message bhej do (copy karo):**
 
 > Jugnu app iPhone me lagane ke liye:
-> 1. Ye link **Safari** me kholo: (yahan apna link daalo)
+> 1. Ye link **Safari** me kholo: (yahan link daalo)
 > 2. Neeche **Share** dabao, phir **Add to Home Screen**, phir **Add**.
 > 3. Home screen par Jugnu ka icon aayega. Wahi se kholna.
 
 ---
 
-## iPhone par reminders
+## iPhone par reminders (3 tareeke)
 
-Apple free apps ko band hone par notification nahi bhejne deta. Isliye Jugnu reminders ko **Calendar ke alarm** me badal deta hai:
+**1. App khula ho:** reminder app ke andar bajta hai (awaaz + buddy bolta hai). Kuch setup nahi chahiye.
 
-1. Jugnu me **Mera > Notifications** kholo. Jo reminders chahiye on karo.
-2. **Calendar me reminders daalo** dabao.
-3. Jo menu aaye usme **Calendar** chuno (ya file ko kholkar "Add All" dabao).
-4. Naya alag calendar chun lo, taaki baad me hatana aasan ho.
-5. Ab reminders Calendar ke alarm ki tarah bajenge, Jugnu band ho tab bhi.
+**2. Calendar file (bina server):** Mera > Notifications > **Calendar me reminders daalo**. File ko Calendar me Add karo (naya alag calendar chuno, taaki baad me hatana aasan ho). Ye agle 2 din ke liye hota hai, 1-2 din me dobara dabao. Is file me kaam ke naam poore likhe hote hain, par file sirf tumhare phone me rehti hai.
 
-Ye agle 2 din ke liye hote hain. 1-2 din me ek baar dobara button dabana. Jugnu khula ho to reminder app ke andar bhi bajta hai.
-Focus timer khatam hone ki awaaz sirf Android app me app band hone par aati hai. iPhone par app khula rakhna padega.
+**3. Push notification (app band ho tab bhi):** ye tabhi dikhega jab Jugnu chalane wale ne apna push server (free Cloudflare) laga rakha ho. Tab Mera > Notifications me **"Notifications app band hone par bhi"** wala box dikhta hai. Agar ye box nahi dikhta to is tareeke ka server nahi lagaya gaya, tareeka 1 aur 2 use karo.
+Box dikhe to:
+1. Jugnu ko Home Screen se install karo (upar wala hissa).
+2. **Home Screen ke icon se** kholo (Safari se nahi), **Notifications chalu karo** dabao, **Allow** dabao.
+3. **Test notification bhejo** dabake dekho.
+
+Privacy: push chalu karne par reminder ka text us server se hokar jaata hai jise Jugnu chalane wala chalata hai. Default me kaam ka naam nahi bheja jaata, sirf "Details Jugnu me dekho". Kaam ka naam dikhana chaho to isi box me switch hai. **Mera data server se hatao** dabane par sab hat jaata hai. Jo ye nahi chahta, wo push chalu na kare.
+
+Dhyan rakho:
+- Push sirf **Home Screen se install kiye hue** Jugnu me chalta hai (Safari tab me nahi), iOS 16.4+.
+- Awaaz aur buttons Apple ke default hote hain. Focus / Do Not Disturb ya Low Power mode me der ho sakti hai.
+- Reminder lagbhag 1 minute tak late aa sakta hai.
+- Jugnu ko kabhi kabhi kholte raho, taaki agle 2-3 din ke reminders update hote rahein.
+- **Calendar se jodo** se ek alag Jugnu calendar judta hai jo apne aap update hota hai. Subscribed calendar me alarm bajega ya nahi ye iPhone par pakka test nahi hua.
+- Focus timer khatam hone ki awaaz sirf Android app me app band hone par pakki aati hai.
 
 ---
 
 ## Bina iPhone ke test kaise kare
 
-1. **Android phone par:** wahi link Chrome me kholo. App bilkul wahi chalega (same files). Chrome menu > "Add to Home screen" se install bhi kar sakta hai. Bas iPhone wala "Share" tip card Android par nahi dikhega.
-2. **Computer par:** Chrome me link kholo, `F12` dabao, upar mobile icon (Toggle device toolbar) dabao aur "iPhone 14" chuno. Layout dekh sakta hai.
-3. **Asli iPhone jaisa:** kisi dost ka iPhone 5 minute ke liye lo. Ya BrowserStack / LambdaTest jaisi site ka free trial (asli iPhone browser me dikhata hai).
-Android par jo chalta hai wo iPhone par bhi ~95% waisa hi chalega, par Safari me kuch cheezein (sound, Calendar file) alag ho sakti hain. Isliye ek baar asli iPhone par zarur dekh lena.
+1. **Android phone par:** wahi link Chrome me kholo. App bilkul wahi chalega (same files). Chrome menu > "Add to Home screen" se install bhi kar sakte ho.
+2. **Computer par:** Chrome me link kholo, `F12` dabao, upar mobile icon (Toggle device toolbar) dabao aur "iPhone 14" chuno. Layout dekh sakte ho.
+3. **Asli iPhone jaisa:** kisi dost ka iPhone 5 minute ke liye lo.
+Android par jo chalta hai wo iPhone par bhi ~95% waisa hi chalega, par Safari me kuch cheezein (sound, Calendar file, push) alag ho sakti hain.
 
 ---
 
@@ -88,4 +66,5 @@ Android par jo chalta hai wo iPhone par bhi ~95% waisa hi chalega, par Safari me
 - **Add to Home Screen nahi dikh raha:** Safari me ho? (Chrome ya Instagram browser me nahi aata.) Share menu ko upar scroll karo.
 - **Sound nahi aa raha:** silent switch (side wala) dekho aur volume badhao.
 - **Purana version dikh raha hai:** app band karke dobara kholo, 1-2 baar. Ya Safari me link kholkar refresh karo.
+- **Notifications band hain likha aaye:** iPhone Settings > Notifications > Jugnu > Allow Notifications.
 - **Data bachana ho:** Mera > Backup se copy karke kahin rakh lo. Phone badalne par wahin paste karo.
