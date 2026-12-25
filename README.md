@@ -71,7 +71,3 @@ The only exception is the optional iPhone push server. It is off unless the pers
 ## About this project
 
 Jugnu is a vibe-coded personal project: designed by me, written with the help of AI, and improved through real-phone testing and feedback.
-
-## License
-
-Add a license of your choice (for example MIT) if you want others to reuse the code.
