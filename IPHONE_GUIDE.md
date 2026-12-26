@@ -2,7 +2,13 @@
 
 Jugnu iPhone par ek **web app** ki tarah chalta hai. Free hai, App Store nahi chahiye, computer nahi chahiye.
 
-Link wahi hai jo is project ke GitHub page par upar **Website** me likha hai (ya jo tumhe dost ne bheja hai). Kuch aisa dikhega: `https://NAAM.github.io/REPO/`
+**Jugnu ka link (ye hi kholna hai):**
+
+**https://aryanyt0404-byte.github.io/jugnu-desk-buddy/**
+
+Ya neeche ke QR code ko iPhone camera se scan karo:
+
+<img src="Jugnu-iPhone-QR.png" alt="QR code" width="220">
 
 ---
 
