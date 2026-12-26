@@ -1,0 +1,71 @@
+# Builds the Play Store bundle (.aab) and a test APK from jugnu-android-project.zip.
+# Run it by hand: Actions tab > "Build Play bundle" > Run workflow.
+name: Build Play bundle
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_code:
+        description: "versionCode (must be bigger than the last upload to Play; first time: 37)"
+        required: true
+        default: "37"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the repo
+        uses: actions/checkout@v4
+
+      - name: Unpack the Android project
+        run: |
+          test -f jugnu-android-project.zip || { echo "jugnu-android-project.zip is missing in the repo root"; exit 1; }
+          unzip -q jugnu-android-project.zip -d _p
+          ls _p
+
+      - name: Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Gradle 8.13
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.13"
+
+      - name: Android SDK (platform 36)
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platforms;android-36" "build-tools;36.0.0" > /dev/null
+
+      - name: Upload key (from your private GitHub secrets)
+        env:
+          KS_B64: ${{ secrets.UPLOAD_KEYSTORE_B64 }}
+        run: |
+          test -n "$KS_B64" || { echo "Secret UPLOAD_KEYSTORE_B64 is empty or missing"; exit 1; }
+          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/upload.keystore"
+
+      - name: Build bundle and APK
+        working-directory: _p/JugnuAndroid
+        env:
+          JUGNU_KS_FILE: ${{ runner.temp }}/upload.keystore
+          JUGNU_KS_PASS: ${{ secrets.UPLOAD_KEYSTORE_PASSWORD }}
+          JUGNU_KEY_ALIAS: ${{ secrets.UPLOAD_KEY_ALIAS }}
+          JUGNU_KEY_PASS: ${{ secrets.UPLOAD_KEY_PASSWORD }}
+        run: gradle --no-daemon bundleRelease assembleRelease -PvCode=${{ github.event.inputs.version_code }}
+
+      - name: Keep the .aab for Play Store
+        uses: actions/upload-artifact@v4
+        with:
+          name: Jugnu-play-bundle
+          path: _p/JugnuAndroid/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
+
+      - name: Keep a test APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Jugnu-test-apk
+          path: _p/JugnuAndroid/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
